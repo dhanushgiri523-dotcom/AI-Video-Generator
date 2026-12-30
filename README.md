@@ -1,422 +1,472 @@
-# AI Video Course Generator 🎥
+AI Video Course Generator
 
-An intelligent video course generator that creates educational videos with AI-generated content, text-to-speech narration, and interactive quizzes. Supports 8 languages including English and 7 Indian languages.
+An AI-powered educational video creation platform that transforms user-provided topics into structured learning videos with generated scripts, intelligent scene planning, text-to-speech narration and interactive learning features.
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue)
-![License](https://img.shields.io/badge/license-MIT-green)
+"Version" (https://img.shields.io/badge/version-1.0.0-blue)
+"Platform" (https://img.shields.io/badge/platform-Web%20Application-purple)
+"AI" (https://img.shields.io/badge/AI-Google%20Gemini-orange)
+"Frontend" (https://img.shields.io/badge/frontend-React%20%2B%20TypeScript-blue)
+"Backend" (https://img.shields.io/badge/backend-Node.js%20%2B%20Express-green)
 
-## 🌟 Features
+1. Project Overview
 
-### 📹 Video Generation & Intelligent Scene Planning
-- **AI-Powered Script Generation** using Google Gemini 2.5 Flash
-- **TextRank Algorithmic NLP Engine** for intelligent scene planning, concept centrality ranking, and visual emphasis prioritization
-- **Two Generation Modes**:
-  - **Crash Course**: 15-minute quick overview
-  - **Full Course**: 30-60 minute comprehensive lessons (part-by-part)
-- **Automated Slide Creation** with dynamic HTML templates and Puppeteer rendering
-- **High-Quality TTS** using Microsoft Edge TTS
-- **Multi-Language Support**: English, Hindi, Kannada, Tamil, Telugu, Malayalam, Bengali, Marathi
-- **Asynchronous Pipeline** with real-time per-component progress tracking
+AI Video Course Generator is a web-based application designed to simplify educational video creation. It combines generative AI, Natural Language Processing, automated slide rendering, speech synthesis and video processing to convert educational topics into narrated video lessons.
 
-### ☁️ Per-User Google Drive Cloud Storage
-- **Direct Cloud Upload**: Generated videos automatically save to each user's personal Google Drive in a dedicated `TextToVideo` folder
-- **Seamless Streaming**: Blob URL video player with chunked streaming and CORS handling
-- **AES-256-CBC Encryption** for secure storage of OAuth refresh tokens
+The platform provides two learning-content generation modes:
 
-### 🧠 Interactive Quizzes & Analytics
-- **AI-Generated Questions** automatically tailored to video script content
-- **10 Multiple-Choice Questions** per quiz with balanced difficulty (Easy 30%, Medium 50%, Hard 20%)
-- **Score Analytics & History**: Persistent quiz results, grade tracking (A+ to D), and accuracy statistics in Supabase
-- **Instant Explanations** for every question
+- Crash Course: A shorter, topic-focused learning experience.
+- Full Course: A more comprehensive, multi-part learning experience.
 
-### 🎨 Modern UI & Authentication
-- **Dark Mode & Purple Gradient** aesthetic
-- **Responsive Layout** for desktop, tablet, and mobile
-- **Supabase Authentication**: Email/Password and OAuth (Google, GitHub)
-- **Interactive Dashboard**: Tabs for Generation, Video Library, Interactive Quizzes, Analytics, and Google Drive Cloud integration
+The application also includes interactive quiz functionality and user-facing video management features.
 
-## 🚀 Tech Stack
+2. Vision
 
-### Backend
-- **Node.js & Express**
-- **Google Gemini 2.5 Flash** for content and quiz generation
-- **TextRank NLP Engine** (Pure JS implementation with TF-IDF, Cosine Similarity, and PageRank power iteration)
-- **Microsoft Edge TTS** (`edge-tts` Python engine) for natural voice synthesis
-- **Puppeteer** (Chrome) for high-definition slide generation
-- **FFmpeg & Fluent-FFmpeg** for slide sequencing and audio/video merging
-- **Google Drive API (v3)** & **Crypto (AES-256-CBC)** for cloud storage and token security
-- **Supabase Admin SDK** with PostgreSQL for persistent storage
+To make educational content creation more accessible by using intelligent automation to transform complex learning topics into engaging, structured and multilingual video lessons.
 
-### Frontend
-- **React** with TypeScript
-- **Next.js / Vite** with modern Tailwind CSS & Theme Tokens
-- **Framer Motion** for sleek micro-animations
-- **Lucide React** for UI icons
-- **Axios** with JWT interceptors
-- **Supabase JS Client** for auth & session management
+3. Mission
 
-## 📋 Prerequisites
+- Simplify the creation of educational videos.
+- Reduce the manual effort involved in preparing scripts, slides and narration.
+- Use NLP techniques to identify and prioritize important concepts.
+- Support multilingual educational content.
+- Improve learning engagement through interactive assessments.
+- Provide an integrated platform for generating and managing educational videos.
 
-- **Node.js** 18+ and npm
-- **FFmpeg** installed and in PATH
-- **Google Gemini API Key**
-- **Supabase Project** (Database & Auth)
-- **Google Cloud Console OAuth 2.0 Credentials** (Optional, for Google Drive upload)
+4. Problem Statement
 
-## 🛠️ Installation
+Creating educational videos manually requires several activities, including researching topics, preparing scripts, organizing concepts, designing slides, recording narration and editing video content.
 
-### 1. Clone Repository
-```bash
-git clone https://github.com/rak123456805/Text_to_video_Generator.git
-cd Text_to_video_Generator
-```
+These activities can be time-consuming and require different technical skills.
 
-### 2. Backend Setup
-```bash
+This project addresses the problem by integrating AI-based content generation, NLP-based scene planning, automated slide creation, speech synthesis and video processing into one workflow.
+
+5. Project Objectives
+
+1. Generate educational scripts using generative AI.
+2. Organize generated content into meaningful scenes.
+3. Apply TextRank-based NLP techniques to prioritize important concepts.
+4. Automatically create presentation slides.
+5. Generate narration using text-to-speech technology.
+6. Combine visual slides and narration into video output.
+7. Support multiple languages.
+8. Provide interactive quizzes and learning analytics.
+9. Support user authentication and video management.
+
+6. Key Features
+
+Video Generation and Scene Planning
+
+- AI-assisted educational script generation using Google Gemini.
+- TextRank-based scene importance ranking.
+- Crash Course and Full Course generation modes.
+- Automated HTML slide creation and rendering using Puppeteer.
+- Text-to-speech narration.
+- Asynchronous generation pipeline with job progress tracking.
+- Multilingual content generation support.
+
+Interactive Learning
+
+- AI-assisted quiz generation based on video content.
+- Multiple-choice questions.
+- Question explanations.
+- Quiz score and performance tracking, subject to database configuration.
+
+User Interface and Authentication
+
+- Responsive React-based interface.
+- Dashboard for accessing project features.
+- User authentication through Supabase.
+- Video library and learning-related dashboard sections.
+
+Cloud Storage Integration
+
+- Optional Google Drive OAuth integration.
+- User-specific cloud video storage.
+- Encrypted storage of OAuth refresh tokens.
+- Video streaming support through the backend.
+
+Note: Google Drive, quiz persistence and analytics depend on the corresponding external service configuration and database setup.
+
+7. Technology Stack
+
+Backend
+
+- Node.js
+- Express.js
+- Google Gemini API
+- JavaScript-based TextRank NLP implementation
+- TF-IDF and cosine similarity
+- PageRank power iteration
+- Puppeteer
+- Microsoft Edge TTS integration
+- FFmpeg
+- Google Drive API
+- Supabase Admin SDK
+- PostgreSQL
+- AES-256-CBC token encryption
+
+Frontend
+
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Framer Motion
+- Lucide React
+- Axios
+- Supabase JavaScript Client
+
+Development Tools
+
+- Visual Studio Code
+- Git and GitHub
+- npm
+- Python (for the TTS engine)
+- FFmpeg
+
+8. System Architecture
+
+flowchart TD
+    A[User] --> B[React Frontend]
+    B --> C[Express Backend]
+
+    C --> D[Authentication Middleware]
+    D --> E[Video Generation Pipeline]
+
+    E --> F[Gemini Script Generation]
+    F --> G[TextRank NLP Scene Planning]
+    G --> H[Puppeteer Slide Rendering]
+    H --> I[Text-to-Speech]
+    I --> J[FFmpeg Video Assembly]
+
+    J --> K[Generated MP4 Video]
+    K --> L[Video Library]
+    K --> M[Google Drive Integration]
+
+    C --> N[Quiz Services]
+    N --> O[Supabase PostgreSQL]
+
+    D --> O
+
+9. Video Generation Workflow
+
+1. Topic Analysis: The system analyzes the requested educational topic.
+2. Script Generation: Gemini generates structured educational content.
+3. TextRank Scene Planning: NLP processing identifies important sentences and concepts.
+4. Slide Generation: Puppeteer renders the structured scenes into slide frames.
+5. Narration Generation: Text-to-speech generates audio narration.
+6. Video Assembly: FFmpeg combines slide frames and narration into an MP4 video.
+7. Output Management: The generated video is made available through the application's video management workflow.
+
+10. TextRank-Based Intelligent Scene Selection
+
+10.1 Introduction
+
+TextRank is a graph-based ranking algorithm for Natural Language Processing inspired by the PageRank algorithm.
+
+It can be used to estimate the relative importance of sentences by representing their relationships as a weighted graph.
+
+10.2 Why TextRank Is Used
+
+Educational scripts may contain introductory explanations, supporting information and important concepts.
+
+TextRank provides an algorithmic prioritization layer to:
+
+- Identify important sentences.
+- Measure sentence relationships.
+- Calculate relative importance scores.
+- Support scene-level visual prioritization.
+- Improve the organization of generated educational content.
+
+10.3 TextRank Architecture
+
+flowchart TD
+    A[AI Generated Script] --> B[Sentence Segmentation]
+    B --> C[Text Preprocessing]
+    C --> D[TF-IDF Representation]
+    D --> E[Cosine Similarity]
+    E --> F[Weighted Sentence Graph]
+    F --> G[PageRank Power Iteration]
+    G --> H[Sentence Importance Scores]
+    H --> I[Scene Planning]
+    I --> J[Visual Emphasis]
+
+10.4 Mathematical Foundation
+
+A. TF-IDF Representation
+
+Term Frequency:
+
+[
+TF(t,d)=\frac{f_{t,d}}{|d|}
+]
+
+Inverse Document Frequency:
+
+[
+IDF(t,D)=
+\ln\left(1+\frac{|D|}{1+|{d\in D:t\in d}|}\right)+1
+]
+
+TF-IDF:
+
+[
+TFIDF(t,d)=TF(t,d)\times IDF(t,D)
+]
+
+B. Cosine Similarity
+
+[
+Sim(A,B)=\frac{A\cdot B}{|A||B|}
+]
+
+C. TextRank
+
+[
+WS(V_i)=(1-d)+d
+\sum_{V_j\in In(V_i)}
+\frac{W_{ji}}{\sum_{V_k\in Out(V_j)}W_{jk}}
+WS(V_j)
+]
+
+The damping factor used in the documented algorithm is (d=0.85).
+
+10.5 Scene Planning Output
+
+The scene planner can use importance information such as:
+
+- "importanceScore"
+- "textRankRank"
+- "visualEmphasis"
+- "keyConcepts"
+
+These values help prioritize important educational concepts during scene organization.
+
+11. Supported Languages
+
+The project is designed to support the following languages:
+
+Language| Code
+English| en
+Hindi| hi
+Kannada| kn
+Tamil| ta
+Telugu| te
+Malayalam| ml
+Bengali| bn
+Marathi| mr
+
+Voice availability depends on the configured TTS service.
+
+12. Installation and Setup
+
+Prerequisites
+
+- Node.js 18 or later
+- npm
+- Python for the TTS engine
+- FFmpeg
+- Google Gemini API credentials
+- Supabase project credentials
+
+Clone the Repository
+
+git clone https://github.com/dhanushgiri523-dotcom/AI-Video-Generator.git
+cd AI-Video-Generator
+
+Backend Setup
+
 cd backend
 npm install
-```
 
-Create `backend/.env`:
-```env
+Create a "backend/.env" file:
+
 PORT=5000
 GOOGLE_API_KEY=your_gemini_api_key
-SUPABASE_URL=https://your-project.supabase.co
+
+SUPABASE_URL=your_supabase_url
 SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
 
-# Google Drive OAuth (Optional)
+FRONTEND_URL=http://localhost:5173
+CORS_ORIGINS=http://localhost:5173
+
+Add the Google Drive OAuth variables if that integration is being used:
+
 GOOGLE_CLIENT_ID=your_google_client_id
 GOOGLE_CLIENT_SECRET=your_google_client_secret
 GOOGLE_REDIRECT_URI=http://localhost:5000/api/google-drive/callback
 GOOGLE_DRIVE_ENCRYPTION_KEY=your_64_character_hex_key
 
-FRONTEND_URL=http://localhost:5173
-CORS_ORIGINS=http://localhost:5173
-```
+Frontend Setup
 
-### 3. Frontend Setup
-```bash
-cd ../frontend
+Open another terminal:
+
+cd frontend
 npm install
-```
 
-Create `frontend/.env`:
-```env
-VITE_SUPABASE_URL=https://your-project.supabase.co
-VITE_SUPABASE_ANON_KEY=your_anon_key
+Create a "frontend/.env" file:
+
+VITE_SUPABASE_URL=your_supabase_url
+VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
 VITE_API_URL=http://localhost:5000/api
-```
 
-### 4. Install FFmpeg
-- **Windows**: Download from [ffmpeg.org](https://ffmpeg.org/download.html) and add to PATH
-- **macOS**: `brew install ffmpeg`
-- **Linux**: `sudo apt install ffmpeg`
+Install FFmpeg
 
-## 🎯 Usage
+Windows: Download FFmpeg from https://ffmpeg.org/download.html and add its "bin" directory to the system PATH.
 
-### Start Backend
-```bash
+macOS:
+
+brew install ffmpeg
+
+Linux:
+
+sudo apt install ffmpeg
+
+Run the Application
+
+Start the backend:
+
 cd backend
 npm run dev
-```
-Runs on `http://localhost:5000`
 
-### Start Frontend
-```bash
+Start the frontend in a separate terminal:
+
 cd frontend
 npm run dev
-```
-Runs on `http://localhost:5173`
 
----
+Open the local frontend address shown by Vite, normally:
 
-## 📁 Project Structure
+http://localhost:5173
 
-```
-Text_to_video_Generator/
+13. Project Structure
+
+AI-Video-Generator/
+│
 ├── backend/
 │   ├── scripts/
-│   │   ├── ensureChrome.mjs          # Puppeteer browser validation
-│   │   └── test-textrank.js          # TextRank algorithm test suite
 │   ├── src/
 │   │   ├── config/
-│   │   │   ├── ffmpeg.js             # FFmpeg binary config
-│   │   │   └── supabaseAdmin.js      # Supabase admin client
 │   │   ├── controllers/
-│   │   │   ├── videoController.js    # Video generation & TextRank endpoints
-│   │   │   ├── quizController.js     # Quiz generation, results & stats
-│   │   │   └── googleDriveController.js # Drive OAuth, uploads & streaming
 │   │   ├── middleware/
-│   │   │   └── authMiddleware.js     # Supabase JWT token verification
 │   │   ├── routes/
-│   │   │   ├── videoRoutes.js        # /api/video routes
-│   │   │   ├── quizRoutes.js         # /api/quiz routes
-│   │   │   └── googleDriveRoutes.js  # /api/google-drive routes
 │   │   └── services/
-│   │       ├── textRankService.js    # Pure TextRank NLP & Scene Planner
-│   │       ├── pipelineService.js    # Async generation orchestrator
-│   │       ├── scriptService.js      # Gemini script generation
-│   │       ├── slideService.js       # Puppeteer slide rendering
-│   │       ├── slideVideoService.js  # Slide-to-video compilation
-│   │       ├── videoMergeService.js  # FFmpeg audio/video merging
-│   │       ├── googleDriveService.js # Drive API v3 & token encryption
-│   │       ├── encryptionService.js  # AES-256-CBC token encryption
-│   │       ├── quizService.js        # Gemini quiz generation
-│   │       ├── jobStore.js           # In-memory async job manager
 │   │       └── tts/
-│   │           └── index.js          # Edge TTS multi-language voice engine
-│   ├── generated/                    # Temporary & cached output MP4s/slides
-│   └── server.js                     # Express app setup & CORS config
+│   ├── generated/
+│   └── server.js
 │
 ├── frontend/
 │   ├── src/
 │   │   ├── api/
-│   │   │   ├── client.ts             # Axios client with auth interceptors
-│   │   │   ├── quizApi.ts            # Quiz submission & analytics API
-│   │   │   └── googleDriveApi.ts     # Drive connection & status API
 │   │   ├── app/
 │   │   │   ├── components/
-│   │   │   │   ├── DashboardPage.tsx # Main dashboard layout
-│   │   │   │   ├── GenerateVideoSection.tsx # Video prompt interface
-│   │   │   │   ├── RecentVideos.tsx  # Video library & Drive stream player
-│   │   │   │   ├── QuizSection.tsx   # Interactive quiz component
-│   │   │   │   └── AnalyticsSection.tsx # Quiz score trends & statistics
 │   │   │   └── contexts/
-│   │   │       ├── AuthContext.tsx   # User authentication context
-│   │   │       └── VideoContext.tsx  # Video state & history context
 │   │   └── styles/
-│   │       └── theme.css
 │   └── package.json
 │
-└── supabase/
-    └── migrations/                   # SQL migrations for connections & quizzes
-```
+├── supabase/
+│   └── migrations/
+│
+├── README.md
+├── DEPLOYMENT.md
+├── RENDER_DEPLOY.md
+├── docker-compose.yml
+└── .gitignore
+
+14. API Reference
+
+Video Generation
+
+Method| Endpoint| Purpose
+POST| "/api/video/analyze"| Analyze a requested topic
+POST| "/api/video/crash-course"| Start crash course generation
+POST| "/api/video/full-course/part"| Generate a full-course part
+GET| "/api/video/status/:jobId"| Check generation progress
+GET| "/api/video/list"| Retrieve video list
+POST| "/api/video/text-rank/analyze"| Analyze TextRank output
+
+Quiz and Analytics
+
+Method| Endpoint| Purpose
+GET| "/api/quiz/:jobId"| Retrieve a quiz
+POST| "/api/quiz/result"| Submit quiz results
+GET| "/api/quiz/results"| Retrieve quiz history
+GET| "/api/quiz/stats"| Retrieve quiz statistics
+
+Google Drive
+
+Method| Endpoint| Purpose
+GET| "/api/google-drive/auth-url"| Generate OAuth authorization URL
+GET| "/api/google-drive/callback"| Process OAuth callback
+GET| "/api/google-drive/status"| Check connection status
+GET| "/api/google-drive/stream/:fileId"| Stream a Drive video
+POST| "/api/google-drive/disconnect"| Disconnect Google Drive
+
+API availability and behavior should be confirmed against the current backend implementation.
+
+15. Security Considerations
+
+- Keep API keys and service-role credentials in environment variables.
+- Never commit actual ".env" files.
+- Use authentication middleware for protected API operations.
+- Protect OAuth credentials and refresh tokens.
+- Keep the Google Drive encryption key private.
+- Use ".env.example" files containing placeholders rather than real credentials.
+
+16. Testing and Validation
+
+The project should be validated across the following areas:
+
+- Frontend production build.
+- Backend syntax and startup.
+- AI script generation.
+- TextRank scene planning.
+- Slide rendering.
+- TTS narration.
+- FFmpeg video assembly.
+- Authentication and database access.
+- Quiz persistence and analytics.
+- Google Drive OAuth and streaming.
+
+17. Challenges and Technical Considerations
+
+Some integration areas require external services and configuration. These include:
+
+- Gemini API quota and model availability.
+- TTS service availability and fallback behavior.
+- Supabase schema and database connectivity.
+- Google Drive OAuth configuration.
+- Video processing dependencies and resource usage.
+
+18. Future Enhancements
+
+- Automatic subtitle generation.
+- Additional slide themes and video templates.
+- Custom narration voice selection.
+- Advanced video editing.
+- Additional learning analytics.
+- Export and publishing integrations.
+- Improved generation performance.
+- More language and voice options.
+
+19. Author and Project Acknowledgement
+
+Dhanush Giri
+
+GitHub: "@dhanushgiri523-dotcom" (https://github.com/dhanushgiri523-dotcom)
+
+Repository: "AI Video Course Generator" (https://github.com/dhanushgiri523-dotcom/AI-Video-Generator)
+
+This repository is maintained under my GitHub account. The project originated as collaborative development, and its existing Git history preserves the contributions of the original contributors.
+
+20. Acknowledgements
+
+- Google Gemini for AI-assisted content generation.
+- Microsoft Edge TTS for speech synthesis.
+- Puppeteer for automated slide rendering.
+- FFmpeg for video processing.
+- Supabase for authentication and database services.
+- Open-source libraries and tools used in the application.
 
 ---
 
-## 🌐 Supported Languages
-
-| Language | Code | TTS Voice | Quiz Support |
-|----------|------|-----------|--------------|
-| English | en | en-IN-NeerjaNeural | ✅ |
-| Hindi | hi | hi-IN-SwaraNeural | ✅ |
-| Kannada | kn | kn-IN-GaganNeural | ✅ |
-| Tamil | ta | ta-IN-PallaviNeural | ✅ |
-| Telugu | te | te-IN-ShrutiNeural | ✅ |
-| Malayalam | ml | ml-IN-SobhanaNeural | ✅ |
-| Bengali | bn | bn-IN-TanishaaNeural | ✅ |
-| Marathi | mr | mr-IN-AarohiNeural | ✅ |
-
----
-
-## 🎬 Video Generation Process
-
-1. **Topic Feasibility Check** - Gemini analyzes topic density and estimates course parts.
-2. **Script Generation** - Gemini creates structured scene narration and bullets.
-3. **TextRank NLP Scene Planning** - TextRank builds a TF-IDF cosine similarity graph, computes PageRank importance scores, ranks key concepts, and assigns visual emphasis tiers.
-4. **Slide Rendering** - Puppeteer renders high-resolution 720p slide frames.
-5. **Voice Synthesis** - Microsoft Edge TTS generates crystal-clear narration.
-6. **Video Merging** - FFmpeg calculates slide durations and merges audio + video into MP4.
-7. **Cloud Upload** - Video is automatically saved to the user's personal Google Drive folder.
-
----
-
-## 📊 API Endpoints Reference
-
-### Video Generation (`/api/video`)
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| `POST` | `/api/video/analyze` | Analyze topic feasibility and part estimation |
-| `POST` | `/api/video/crash-course` | Start 15-minute crash course generation |
-| `POST` | `/api/video/full-course/part` | Start full course part generation |
-| `GET` | `/api/video/status/:jobId` | Poll per-component status of active job |
-| `GET` | `/api/video/list` | List completed local and Google Drive videos |
-| `POST` | `/api/video/text-rank/analyze` | Standalone TextRank NLP analysis testing endpoint |
-
-### Quiz & Analytics (`/api/quiz`)
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| `GET` | `/api/quiz/:jobId` | Fetch quiz for a specific video job |
-| `POST` | `/api/quiz/result` | Save user quiz answers, score, and grade |
-| `GET` | `/api/quiz/results` | Fetch user's quiz attempt history |
-| `GET` | `/api/quiz/stats` | Fetch aggregate quiz analytics (quizzes taken, avg score, grade distribution) |
-
-### Google Drive Storage (`/api/google-drive`)
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| `GET` | `/api/google-drive/auth-url` | Get Google OAuth 2.0 consent URL |
-| `GET` | `/api/google-drive/callback` | OAuth redirect callback (exchanges code & encrypts token) |
-| `GET` | `/api/google-drive/status` | Check if user has active Google Drive connection |
-| `GET` | `/api/google-drive/stream/:fileId` | Stream video file from Drive with HTTP Range support |
-| `POST` | `/api/google-drive/disconnect` | Revoke and delete user's Google Drive connection |
-
-## 🔐 Environment Variables
-
-### Backend (.env)
-```env
-PORT=5000                    # Backend server port
-GOOGLE_API_KEY=your_key      # Gemini AI API key
-```
-
-### Frontend (.env)
-```env
-VITE_SUPABASE_URL=your_supabase_project_url          # Supabase project URL
-VITE_SUPABASE_ANON_KEY=your_supabase_anon_key        # Supabase anon key
-```
-
-## ☁️ Google Drive Integration Setup
-
-The app supports saving generated videos directly to each user's personal Google Drive in a folder named `TextToVideo`. Follow the steps below to configure Google Cloud Console and set up the integration.
-
-### 1. Google Cloud Project Setup
-1. Go to the [Google Cloud Console](https://console.cloud.google.com/).
-2. Create a new project or select an existing one.
-3. Search for and enable the **Google Drive API**.
-4. Configure the **OAuth consent screen**:
-   - Select **External** user type.
-   - Fill in the App name, User support email, and Developer contact information.
-   - Under **Scopes**, click **Add or Remove Scopes** and add:
-     `https://www.googleapis.com/auth/drive.file` (access to files created/opened by the app)
-     `https://www.googleapis.com/auth/userinfo.email` (read user's email address)
-   - Add your test Google Account(s) under **Test Users** (crucial while in Testing status).
-5. Create **Credentials**:
-   - Click **Create Credentials** → **OAuth client ID**.
-   - Select **Web application** as application type.
-   - Add an **Authorized Redirect URI**:
-     - Local development: `http://localhost:5000/api/google-drive/callback`
-     - Production: `https://your-backend-domain.com/api/google-drive/callback`
-   - Save your **Client ID** and **Client Secret**.
-
-### 2. Encryption Key Generation
-We encrypt the refresh tokens before storing them in Supabase. Generate a 32-byte (64 character hex) key:
-```bash
-node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
-```
-
-### 3. Backend Environment Variables
-Update `backend/.env` with your credentials:
-```env
-# Supabase Admin configuration (Required to verify user JWTs and write connection details)
-SUPABASE_URL=https://your-supabase-project.supabase.co
-SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
-
-# Google Drive OAuth Config
-GOOGLE_CLIENT_ID=your_google_client_id.apps.googleusercontent.com
-GOOGLE_CLIENT_SECRET=your_google_client_secret
-GOOGLE_REDIRECT_URI=http://localhost:5000/api/google-drive/callback
-GOOGLE_DRIVE_ENCRYPTION_KEY=your_generated_64_character_hex_key
-
-# App URLs for redirection post-auth
-FRONTEND_URL=http://localhost:5173
-CORS_ORIGINS=http://localhost:5173
-```
-
-### 4. Database Setup
-Create the required `google_drive_connections` table in your Supabase database by executing the SQL migration located at `supabase/migrations/20240101000000_create_google_drive_connections.sql` in the Supabase SQL editor.
-
----
-
-## 🔬 TextRank-Based Intelligent Scene Selection
-
-### 1. What is TextRank?
-**TextRank** is a graph-based ranking algorithm for Natural Language Processing (NLP) inspired by Google's PageRank algorithm (Mihalcea & Tarau, 2004). Rather than treating a script as an unordered sequence of words, TextRank models the relationship between sentences as an interconnected, weighted graph to quantify concept centrality and relative sentence importance.
-
-### 2. Why is TextRank Used in This Project?
-In educational video generation, AI models generate comprehensive scripts that vary in technical density across sections. TextRank acts as an algorithmic, explainable NLP prioritization layer that:
-- Identifies core concept sentences vs introductory/filler content.
-- Measures concept centrality across all generated scenes without deleting educational content.
-- Assigns importance scores to individual scenes to drive visual emphasis and asset allocation.
-
-### 3. Architecture & Pipeline
-
-```
-User Topic
-    ↓
-Google Gemini 2.5 Flash
-    ↓
-AI-Generated Script & Narration
-    ↓
-Sentence Segmentation & Preprocessing (Stopwords, Tokenization)
-    ↓
-TF-IDF Vector Numerical Representation
-    ↓
-Cosine Similarity Matrix Computation
-    ↓
-Weighted Sentence Graph Construction
-    ↓
-TextRank / PageRank Power Iteration (d = 0.85)
-    ↓
-Sentence Importance Scores & Key Concepts
-    ↓
-Intelligent Scene Planner (Visual Emphasis & Prioritization)
-    ↓
-Puppeteer Slide Rendering & TTS Audio Generation
-    ↓
-FFmpeg Video Merging & Google Drive Upload
-```
-
-### 4. Mathematical Foundation
-
-#### A. TF-IDF Representation
-Each preprocessed sentence $d$ in corpus $D$ is converted into a vector:
-$$\text{TF}(t, d) = \frac{f_{t, d}}{|d|}$$
-$$\text{IDF}(t, D) = \ln\left(1 + \frac{|D|}{1 + |\{d \in D : t \in d\}|}\right) + 1$$
-$$\vec{S}_d[t] = \text{TF}(t, d) \times \text{IDF}(t, D)$$
-
-#### B. Cosine Similarity Matrix
-The similarity weight $W_{ij}$ between two sentences $\vec{S}_i$ and $\vec{S}_j$ is computed as:
-$$\text{sim}(\vec{S}_i, \vec{S}_j) = \frac{\vec{S}_i \cdot \vec{S}_j}{\|\vec{S}_i\|_2 \times \|\vec{S}_j\|_2} = \frac{\sum_k \vec{S}_i[k] \vec{S}_j[k]}{\sqrt{\sum_k \vec{S}_i[k]^2} \sqrt{\sum_k \vec{S}_j[k]^2}}$$
-Edges are added to the sentence graph where $\text{sim}(\vec{S}_i, \vec{S}_j) \ge 0.05$.
-
-#### C. TextRank Power Iteration
-Vertex scores are iteratively converged using the standard damping factor $d = 0.85$:
-$$WS(V_i) = (1 - d) + d \sum_{V_j \in \text{In}(V_i)} \left( \frac{W_{ji}}{\sum_{V_k \in \text{Out}(V_j)} W_{jk}} \right) WS(V_j)$$
-
-### 5. Scene Planning & Visual Emphasis
-TextRank scores enrich each scene with:
-- `importanceScore`: Aggregated concept weight of the scene.
-- `textRankRank`: Relative importance rank across all scenes.
-- `visualEmphasis`: Categorization (`high`, `medium`, `standard`) informing slide styling and image generation prioritization.
-- `keyConcepts`: High-centrality summary sentences extracted for visual highlights.
-
-### 6. Academic Explanation
-> *"We use the TextRank graph-based NLP algorithm to rank sentences and identify important concepts in the AI-generated script. Sentence similarity is calculated using cosine similarity over TF-IDF representations, which is used to construct a weighted sentence graph. TextRank then assigns an importance score to each sentence. These scores are used by our scene-planning component to prioritize important concepts and improve the relevance and visual organization of generated video scenes."*
-
----
-
-## 📝 License
-
-## 👨‍💻 Author
-
-**Rakshith H N**
-- GitHub: [@rak123456805](https://github.com/rak123456805)
-- Repository: [Text_to_video_Generator](https://github.com/rak123456805/Text_to_video_Generator)
-
-opr## 🙏 Acknowledgments
-
-- **Google Gemini AI** for content generation
-- **Microsoft Edge TTS** for voice synthesis
-- **FFmpeg** for video processing
-- **Puppeteer** for slide rendering
-
-## 🚧 Future Enhancements
-
-- [ ] Quiz history and analytics
-- [ ] Video templates
-- [ ] Custom voice selection
-- [ ] Subtitle generation
-- [ ] Video editing capabilities
-- [ ] Export to YouTube
-- [ ] Collaborative features
-- [ ] User profiles and preferences
-
-## 📞 Support
-
-For issues and questions:
-1. Check [Troubleshooting](#-troubleshooting) section
-2. Open an issue on GitHub
-3. Contact via repository
-
----
-
-**Made with ❤️ for education**
+AI Video Course Generator — Transforming educational topics into structured video learning experiences.
