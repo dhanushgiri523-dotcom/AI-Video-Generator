@@ -158,7 +158,7 @@ function extractAndRepairJSONArray(raw) {
 }
 
 async function generateWithGemini25Flash(prompt, attempts = 3) {
-  const modelName = "gemini-2.5-flash";
+  const modelName = "gemini-3.5-flash";
 
   // In your SDK/version, JSON response config works for 2.5 flash (based on your successful logs)
   const currentModel = genAI.getGenerativeModel({

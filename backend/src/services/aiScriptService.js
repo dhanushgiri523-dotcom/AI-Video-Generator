@@ -58,7 +58,7 @@ export const generateAIScript = async ({
   language = "en",
 }) => {
   const model = genAI.getGenerativeModel({
-    model: "gemini-2.5-flash-lite",
+    model: "gemini-3.5-flash-lite",
   });
 
   const lang =

@@ -76,3 +76,15 @@ pids/
 .dynamodb/
 .firebase/
 fonts/
+
+# Generated media
+*.mp4
+*.mp3
+*.wav
+
+# Temporary logs
+*.log
+
+# Python cache
+__pycache__/
+*.pyc
